@@ -17,7 +17,7 @@
      first-visit GPU check picks a starting resolution), ue-native-build (an http or https link, a native build or a store
      page, offered on every card that says the game cannot run in this browser, on this GPU or on this device),
      ue-start-gate (auto|tap|focus|off: wasm-gate.js). -->
-<html><head><meta name="vesper-build" content="20270101082226028-57d35230"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>VESPER</title><meta name="ue-project" content="Vesper"><meta name="ue-game" content="Vesper"><link rel="icon" href="data:,">
+<html><head><meta name="vesper-build" content="20270101085321034-eadc3d6e"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>VESPER</title><meta name="ue-project" content="Vesper"><meta name="ue-game" content="Vesper"><link rel="icon" href="data:,">
 <!-- The name under a home-screen icon on iOS. Installing the game (a progressive web app: Add to Home Screen, Install in
      Chrome and Edge, then it opens without the browser's bars) is opt-in: with bInstallable UAT stages manifest.webmanifest
      (name, display mode, orientation, colours, icons, filled from the Install settings) and the icons, and adds the manifest
@@ -299,6 +299,8 @@ td:first-child{white-space:nowrap;color:var(--accent);width:1%}
 <meta name="ue-memory64" content="lowered">
 <!--vesper-input-begin-->
 <meta name="ue-orientation" content="any">
+<link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="low" href="vesper-menu-438199c32ed41394.mp3">
+<link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="low" href="vesper-battle-41649c22912b9374.mp3">
 <style>
 /* Mobile game UI. All positions are in visual CSS pixels, never render-target pixels. */
 html.vesper-touch,html.vesper-touch body{overscroll-behavior:none;touch-action:none;-webkit-text-size-adjust:100%}
@@ -331,6 +333,12 @@ html.vesper-touch #hint{display:none}
 #vpad .tools,#vpad .level,#vpad .study-row,#vpad .foot,#vpad .challenge{position:absolute;display:flex;align-items:center;gap:6px}
 #vpad .tools{right:var(--r);top:var(--y)}
 #vpad .tools button{height:44px;padding:0 .65em}
+#vpad .tools [data-v=sound]{width:44px;min-width:44px;padding:0}
+@media(max-width:390px),(orientation:landscape) and (max-width:650px){
+ #vpad.altar .level small{display:none}
+ #vpad.altar .tools{gap:3px}
+ #vpad.altar .tools button{min-width:44px;font-size:12px;padding:0 .48em}
+}
 #vpad .level{left:calc(var(--x) + 4px);top:calc(var(--y) + 12px);color:var(--gold);letter-spacing:.06em;font-family:Georgia,serif}
 #vpad .level small{color:var(--paper)}
 #vpad .picks{position:absolute;top:51%;transform:translateY(-50%);left:calc(var(--x) + 1.75vw);right:calc(var(--r) + 1.75vw);display:flex;justify-content:space-between}
@@ -622,7 +630,7 @@ window.vesperTouch = (key, select, axis) => {
   }
   function title() {return '<div class="crest">VESPER</div>';}
   function options(muted,steady) {
-    return button('sound',icon(muted?'mute':'sound')+local(muted?'静音':'音效',muted?'Muted':'Audio'),'option',!muted)
+    return button('sound',icon(muted?'mute':'sound')+local(muted?'静音':'声音',muted?'Muted':'Audio'),'option',!muted)
       + button('motion',local('减震','Steady'),'option',steady);
   }
   const bar=(el,value)=>{el.style.transform='scaleX('+Math.max(0,Math.min(1,value))+')';};
@@ -730,6 +738,7 @@ window.vesperTouch = (key, select, axis) => {
       const group=(kind,name,list,choice)=>`<div class="pick ${kind}"><strong>${name}</strong>${list.map((s,i)=>button(kind+i,s,'choice',choice===i)).join('')}<small>${tips[kind][choice]}</small></div>`;
       const rules=en?['Parry only','Slow recovery','One hit','Short openings']:['只可弹反','回气减慢','仅 1 生命','硬直缩短'];
       pad.innerHTML=`${title()}<div class="tools">
+        <button type="button" tabindex="-1" data-v="sound" aria-label="${L('声音','Audio')}" aria-pressed="${!muted}">${icon(muted?'mute':'sound')}</button>
         ${button('study',L('鉴赏','Study'))}${button('lang',icon('lang')+L('English','中文'))}</div>
         <div class="level">${xp} XP <small> / ${L('殒命 ','Deaths ')}${deaths}</small></div>
         <div class="picks">${group('weapon',L('兵 器','ARMAMENT'),weapons,weapon)}${group('boss',L('守门人','KEEPER'),foes,boss)}</div>
@@ -759,6 +768,177 @@ window.vesperTouch = (key, select, axis) => {
       </div></div>${warning}`;
   };
 };
+
+// UE's AudioContext already handles first-gesture unlock, interruption, and
+// hiding/restoring a tab. Share that sample clock, never suspend it ourselves.
+(() => {
+  const files = {"menu":{"url":"vesper-menu-438199c32ed41394.mp3","duration":76.67179166666666,"guard":0.36},"battle":{"url":"vesper-battle-41649c22912b9374.mp3","duration":73.333375,"guard":0.36}};
+  let context, output, screen = -1, muted = true, wait, attempt = 0;
+  const cue = (name, level) => ({
+    ...files[name], level, starts:0, error:'', offset:0, since:0, target:0, retries:0
+  });
+  const menu = cue('menu', .265), battle = cue('battle', .245);
+  const tracks = [menu,battle];
+  const desired = () => screen===1 || screen===2 ? battle : menu;
+  const position = t => t.node
+    ? (t.offset + Math.max(0, context.currentTime-t.since)) % t.duration : t.offset;
+
+  function detach(t) {
+    clearTimeout(t.retire);
+    if (!t.node) return;
+    t.offset = position(t);
+    t.node.stop();
+    t.node.disconnect();
+    t.node = null;
+  }
+  function attach(t, now) {
+    clearTimeout(t.retire);
+    if (t.node) return;
+    const s = context.createBufferSource();
+    s.buffer = t.buffer;
+    // Encoded files have periodic material on BOTH sides of the loop. Trim
+    // exactly one period in decoded frames, well clear of MP3 priming/tails.
+    s.loop = true;
+    s.loopStart = t.guard;
+    s.loopEnd = t.guard + t.duration;
+    s.connect(t.bus);
+    s.start(now,t.guard+t.offset);
+    t.node = s;
+    t.since = now;
+    ++t.starts;
+  }
+  function fade(t, to, now, seconds, cross) {
+    // Pause or mute can arrive before the other track has faded out. A
+    // shorter deadline overrides the old ramp even if its target is zero.
+    const shorten = !to && t.node && t.end>now+seconds;
+    if (to===t.target && !shorten) return;
+    clearTimeout(t.retire);
+    if (to) attach(t,now);
+    const gain = t.bus.gain, from = gain.value;
+    // Rebase even mid-fade, e.g. pause immediately after entering a duel.
+    gain.cancelScheduledValues(now);
+    gain.setValueAtTime(from,now);
+    for (let i=1; i<=40; ++i) {
+      const u=i/40, w=u*u*(3-2*u), phase=w*Math.PI*.5;
+      const value = cross ? Math.hypot(from*Math.cos(phase),to*Math.sin(phase)) : from+(to-from)*w;
+      gain.linearRampToValueAtTime(i===40 ? to : value, now+u*seconds);
+    }
+    t.target = to;
+    if (!to && t.node) {
+      // Wall time continues while the browser has suspended its audio clock.
+      const end = now+seconds;
+      const retire = () => {
+        if (t.target || !t.node) return;
+        const left = end-context.currentTime;
+        if (left<=0) detach(t);
+        else if (context.state==='running') t.retire=setTimeout(retire,left*1000+40);
+      };
+      t.retire=setTimeout(retire,seconds*1000+40);
+      t.end=end;
+    }
+  }
+  function mix() {
+    if (!context || screen<0) return;
+    const now=context.currentTime;
+    if (muted) {
+      for (const t of tracks) fade(t,0,now,.045,false);
+      return;
+    }
+    const into=desired(), out=into===menu ? battle : menu;
+    // If a download is late, keep the previous bed until its replacement
+    // is decoded. Incoming promises never decide which scene we are in.
+    if (!into.buffer) {
+      if (out.node) fade(out,out.level*.58,now,.65,false);
+      return;
+    }
+    if (context.state!=='running' || document.hidden) return;
+    const ratio=screen===2 ? .27 : screen>=3 ? .68 : 1;
+    const crossing=!!out.node && out.bus.gain.value>.00001;
+    const seconds=screen===2 ? .48 : crossing ? (into===battle ? 3.45 : 3.2) : into.node ? .48 : 1.2;
+    fade(into,into.level*ratio,now,seconds,crossing);
+    fade(out,0,now,seconds,crossing);
+  }
+  function load(t) {
+    if (t.loading || t.buffer || muted) return;
+    clearTimeout(t.retry);
+    const owner=context;
+    const pending=fetch(new URL(t.url,document.baseURI),{credentials:'same-origin',priority:'low'})
+      .then(r=>{ if (!r.ok) throw Error('HTTP '+r.status); return r.arrayBuffer(); })
+      .then(bytes=>owner.decodeAudioData(bytes))
+      .then(buffer=>{
+        if (context!==owner) return;
+        if (buffer.duration<t.duration+t.guard) throw Error('Incomplete music track');
+        t.buffer=buffer;
+        t.retries=0;
+        t.error='';
+        if (desired()===t) mix();
+      }).catch(e=>{
+        if (context!==owner) return;
+        t.error=String(e);
+        console.warn('VESPER music',t.url,t.error);
+        if (t.retries<2) {
+          const delay=[1000,4000][t.retries++];
+          t.retry=setTimeout(()=>{ if (!document.hidden) load(t); },delay);
+        }
+      }).finally(()=>{ if (t.loading===pending) t.loading=null; });
+    t.loading=pending;
+  }
+  function changed() {
+    if (context?.state==='running') {
+      for (const t of tracks) {
+        if (t.node && !t.target) {
+          clearTimeout(t.retire);
+          t.retire=setTimeout(()=>{ if (!t.target && context.currentTime>=t.end) detach(t); },
+            Math.max(0,t.end-context.currentTime)*1000+60);
+        }
+      }
+      mix();
+    }
+  }
+  function sync() {
+    clearTimeout(wait);
+    if (screen<0) return;
+    const ctx=window.Module?.ueAudioContext;
+    if (!ctx || ctx.state==='closed') {
+      if (++attempt<=50) wait=setTimeout(sync,100);
+      return;
+    }
+    if (context!==ctx) {
+      if (context) {
+        context.removeEventListener('statechange',changed);
+        for (const t of tracks) { detach(t); t.bus.disconnect(); t.loading=null; t.target=0; }
+        output.disconnect();
+      }
+      context=ctx;
+      output=ctx.createGain();
+      output.connect(ctx.destination);
+      for (const t of tracks) {
+        t.bus=ctx.createGain();
+        t.bus.gain.value=0;
+        t.bus.connect(output);
+      }
+      ctx.addEventListener('statechange',changed);
+    }
+    for (const t of tracks) load(t);
+    mix();
+  }
+  window.vesperScore=(next,quiet)=>{
+    if (next===1 && screen!==2 && !battle.node) battle.offset=0;
+    screen=next;
+    muted=quiet;
+    attempt=0;
+    sync();
+  };
+  window.addEventListener('online',sync);
+  window.addEventListener('pageshow',sync);
+  document.addEventListener('visibilitychange',()=>{ if (!document.hidden) sync(); });
+  if (new URLSearchParams(location.search).get('observe')==='1') {
+    const read=t=>({ready:!!t.buffer,playing:!!t.node,starts:t.starts,error:t.error,
+      gain:t.bus?.gain.value || 0,duration:t.duration,position:position(t)});
+    window.__vesperScore=()=>({screen,muted,hidden:document.hidden,state:context?.state || 'idle',clock:context?.currentTime || 0,
+      menu:read(menu),battle:read(battle)});
+  }
+})();
 
 </script>
 <!--vesper-input-end--></head>
