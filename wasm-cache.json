@@ -1,0 +1,130 @@
+[
+  {
+    "url": "Engine/Config/StagedBuild_Vesper.ini",
+    "size": 3,
+    "sha1": "57218c316b6921e2cd61027a2387edc31a2d9471",
+    "br": 0
+  },
+  {
+    "url": "Engine/Content/Renderer/TessellationTable.bin",
+    "size": 259568,
+    "sha1": "3a3402ca2d3531ab8352c818ea1181288bd78c72",
+    "br": 0
+  },
+  {
+    "url": "Engine/GlobalShaderCache-SP_WEBGPU_ES3_1_DEFERRED.bin",
+    "size": 820694,
+    "sha1": "22a36b11f7f1f133711b403b19c4eab41fbb9a43",
+    "br": 0,
+    "tier": "deferred"
+  },
+  {
+    "url": "Vesper/Binaries/Wasm/Vesper-Wasm-Shipping.js",
+    "size": 281689,
+    "sha1": "fe99d78d845090c0712eabb93f7d5828d3bf44e5",
+    "br": 0
+  },
+  {
+    "url": "Vesper/Binaries/Wasm/Vesper-Wasm-Shipping.wasm",
+    "size": 146626299,
+    "sha1": "c113e1d11d4bb8fd8d0f70e322427bf8f5d55d36",
+    "br": 0,
+    "code": "a2099738689acc6e2c4496281cb32ba0f5d11641",
+    "parts": [
+      {
+        "url": "payload/b02ab3cd557d1d3322fd9242eaa36a2733bd7ce3.bin",
+        "sha1": "b02ab3cd557d1d3322fd9242eaa36a2733bd7ce3",
+        "size": 33554432,
+        "encoding": "gzip",
+        "bytes": 11484697
+      },
+      {
+        "url": "payload/89575f7986031a94dc7ca1b96c9490a51932f06f.bin",
+        "sha1": "89575f7986031a94dc7ca1b96c9490a51932f06f",
+        "size": 33554432,
+        "encoding": "gzip",
+        "bytes": 10024259
+      },
+      {
+        "url": "payload/bba79fba9f3d7000207b3da490f38672dc864966.bin",
+        "sha1": "bba79fba9f3d7000207b3da490f38672dc864966",
+        "size": 33554432,
+        "encoding": "gzip",
+        "bytes": 8605057
+      },
+      {
+        "url": "payload/76dd084eef527f79cb4ad7319cd216e7cdb5b6cd.bin",
+        "sha1": "76dd084eef527f79cb4ad7319cd216e7cdb5b6cd",
+        "size": 33554432,
+        "encoding": "gzip",
+        "bytes": 8972223
+      },
+      {
+        "url": "payload/d5726bf78ba72d09d69dead9e088b1f2e7e0aaa0.bin",
+        "sha1": "d5726bf78ba72d09d69dead9e088b1f2e7e0aaa0",
+        "size": 12408571,
+        "encoding": "gzip",
+        "bytes": 1993458
+      }
+    ],
+    "wireBytes": 41079694
+  },
+  {
+    "url": "Vesper/Content/Paks/Vesper-Wasm.pak",
+    "size": 9286930,
+    "sha1": "fc9495d8a88fd31b64740c109f0745f8934f93c2",
+    "br": 0
+  },
+  {
+    "url": "Vesper/Content/Paks/Vesper-Wasm.ucas",
+    "size": 18250720,
+    "sha1": "719fef1b4ff774cafc8966e807d14ddd8b22c775",
+    "br": 0
+  },
+  {
+    "url": "Vesper/Content/Paks/Vesper-Wasm.utoc",
+    "size": 93831,
+    "sha1": "3630613d56df62b37fa854afaf746e09523a980f",
+    "br": 0
+  },
+  {
+    "url": "Vesper/Content/Paks/global.ucas",
+    "size": 16,
+    "sha1": "e129f27c5103bc5cc44bcdf0a15e160d445066ff",
+    "br": 0
+  },
+  {
+    "url": "Vesper/Content/Paks/global.utoc",
+    "size": 206,
+    "sha1": "feefe947075479c18ecefc4229e5e36a5e043313",
+    "br": 0
+  },
+  {
+    "url": "Vesper/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode",
+    "size": 5522192,
+    "sha1": "ecac65bea7702775fb608f8896c431d18c0f20f8",
+    "br": 0,
+    "tier": "deferred"
+  },
+  {
+    "url": "Vesper/Content/ShaderArchive-Vesper-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode",
+    "size": 1757695,
+    "sha1": "bfb4ba90a2c9a76830e28cfb1e94703cf7866890",
+    "br": 0,
+    "tier": "deferred"
+  },
+  {
+    "url": "Vesper/Content/ShaderTypeInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo",
+    "size": 22524,
+    "sha1": "4f2dd0b250742ece4956121e2de08388dfb3bff6",
+    "br": 0,
+    "tier": "deferred"
+  },
+  {
+    "url": "Vesper/Content/ShaderTypeInfo-Vesper-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo",
+    "size": 7464,
+    "sha1": "0371ef8d767b1bbc12662e84ee8cdc9ba8fcaa00",
+    "br": 0,
+    "tier": "deferred"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {"path": "/Engine/Config/StagedBuild_Vesper.ini", "url": "Engine/Config/StagedBuild_Vesper.ini", "size": 3, "sha1": "57218c316b6921e2cd61027a2387edc31a2d9471"},
+  {"path": "/Engine/Content/Renderer/TessellationTable.bin", "url": "Engine/Content/Renderer/TessellationTable.bin", "size": 259568, "sha1": "3a3402ca2d3531ab8352c818ea1181288bd78c72"},
+  {"path": "/Engine/GlobalShaderCache-SP_WEBGPU_ES3_1_DEFERRED.bin", "url": "Engine/GlobalShaderCache-SP_WEBGPU_ES3_1_DEFERRED.bin", "size": 820694, "sha1": "22a36b11f7f1f133711b403b19c4eab41fbb9a43", "tier": "deferred"},
+  {"path": "/Vesper/Content/Paks/Vesper-Wasm.pak", "url": "Vesper/Content/Paks/Vesper-Wasm.pak", "size": 9286930, "sha1": "fc9495d8a88fd31b64740c109f0745f8934f93c2"},
+  {"path": "/Vesper/Content/Paks/Vesper-Wasm.ucas", "url": "Vesper/Content/Paks/Vesper-Wasm.ucas", "size": 18250720, "sha1": "719fef1b4ff774cafc8966e807d14ddd8b22c775"},
+  {"path": "/Vesper/Content/Paks/Vesper-Wasm.utoc", "url": "Vesper/Content/Paks/Vesper-Wasm.utoc", "size": 93831, "sha1": "3630613d56df62b37fa854afaf746e09523a980f"},
+  {"path": "/Vesper/Content/Paks/global.ucas", "url": "Vesper/Content/Paks/global.ucas", "size": 16, "sha1": "e129f27c5103bc5cc44bcdf0a15e160d445066ff"},
+  {"path": "/Vesper/Content/Paks/global.utoc", "url": "Vesper/Content/Paks/global.utoc", "size": 206, "sha1": "feefe947075479c18ecefc4229e5e36a5e043313"},
+  {"path": "/Vesper/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "url": "Vesper/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 5522192, "sha1": "ecac65bea7702775fb608f8896c431d18c0f20f8", "tier": "deferred"},
+  {"path": "/Vesper/Content/ShaderArchive-Vesper-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "url": "Vesper/Content/ShaderArchive-Vesper-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 1757695, "sha1": "bfb4ba90a2c9a76830e28cfb1e94703cf7866890", "tier": "deferred"},
+  {"path": "/Vesper/Content/ShaderTypeInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "url": "Vesper/Content/ShaderTypeInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 22524, "sha1": "4f2dd0b250742ece4956121e2de08388dfb3bff6", "tier": "deferred"},
+  {"path": "/Vesper/Content/ShaderTypeInfo-Vesper-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "url": "Vesper/Content/ShaderTypeInfo-Vesper-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 7464, "sha1": "0371ef8d767b1bbc12662e84ee8cdc9ba8fcaa00", "tier": "deferred"}
+]
