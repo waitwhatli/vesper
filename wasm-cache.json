@@ -20,72 +20,96 @@
   },
   {
     "url": "Vesper/Binaries/Wasm/Vesper-Wasm-Shipping.js",
-    "size": 281689,
-    "sha1": "fe99d78d845090c0712eabb93f7d5828d3bf44e5",
+    "size": 282187,
+    "sha1": "b2597abf24b0f2f4179b9bfeb51adc9e2e50c90c",
     "br": 0
   },
   {
     "url": "Vesper/Binaries/Wasm/Vesper-Wasm-Shipping.wasm",
-    "size": 146626299,
-    "sha1": "c113e1d11d4bb8fd8d0f70e322427bf8f5d55d36",
+    "size": 146625520,
+    "sha1": "73be473cf381b05b2aa7ec8b8e3655e0203ea10f",
     "br": 0,
-    "code": "a2099738689acc6e2c4496281cb32ba0f5d11641",
+    "code": "343b3f43ec4ffa04402a46499065306a961b5ff7",
     "parts": [
       {
-        "url": "payload/b02ab3cd557d1d3322fd9242eaa36a2733bd7ce3.bin",
-        "sha1": "b02ab3cd557d1d3322fd9242eaa36a2733bd7ce3",
+        "url": "payload/0cc76b222a3cdcf701e0474f27b46cb0980dd871.bin",
+        "sha1": "0cc76b222a3cdcf701e0474f27b46cb0980dd871",
         "size": 33554432,
         "encoding": "gzip",
-        "bytes": 11484697
+        "bytes": 11484752
       },
       {
-        "url": "payload/89575f7986031a94dc7ca1b96c9490a51932f06f.bin",
-        "sha1": "89575f7986031a94dc7ca1b96c9490a51932f06f",
+        "url": "payload/17e6b09cc13f14b7467d55bfb74794bf9343d3e8.bin",
+        "sha1": "17e6b09cc13f14b7467d55bfb74794bf9343d3e8",
         "size": 33554432,
         "encoding": "gzip",
-        "bytes": 10024259
+        "bytes": 10024433
       },
       {
-        "url": "payload/bba79fba9f3d7000207b3da490f38672dc864966.bin",
-        "sha1": "bba79fba9f3d7000207b3da490f38672dc864966",
+        "url": "payload/908a3781b6be1e876d9f1d72e855d1d09fee12d7.bin",
+        "sha1": "908a3781b6be1e876d9f1d72e855d1d09fee12d7",
         "size": 33554432,
         "encoding": "gzip",
-        "bytes": 8605057
+        "bytes": 8605157
       },
       {
-        "url": "payload/76dd084eef527f79cb4ad7319cd216e7cdb5b6cd.bin",
-        "sha1": "76dd084eef527f79cb4ad7319cd216e7cdb5b6cd",
+        "url": "payload/6bc85407a2fe503b2248b0346f0b15658eebed87.bin",
+        "sha1": "6bc85407a2fe503b2248b0346f0b15658eebed87",
         "size": 33554432,
         "encoding": "gzip",
-        "bytes": 8972223
+        "bytes": 8972618
       },
       {
-        "url": "payload/d5726bf78ba72d09d69dead9e088b1f2e7e0aaa0.bin",
-        "sha1": "d5726bf78ba72d09d69dead9e088b1f2e7e0aaa0",
-        "size": 12408571,
+        "url": "payload/f5aa3d43005cb6bc4bbbf49f9fb054b726d7a7f0.bin",
+        "sha1": "f5aa3d43005cb6bc4bbbf49f9fb054b726d7a7f0",
+        "size": 12407792,
         "encoding": "gzip",
-        "bytes": 1993458
+        "bytes": 1993161
       }
     ],
-    "wireBytes": 41079694
+    "wireBytes": 41080121
+  },
+  {
+    "url": "Vesper/Content/Paks/ASTC/Vesper-Wasm_ASTC.pak",
+    "size": 9286745,
+    "sha1": "d464353dc388db03e9702441f304d41be98a5647",
+    "br": 0,
+    "set": "astc"
+  },
+  {
+    "url": "Vesper/Content/Paks/ASTC/Vesper-Wasm_ASTC.ucas",
+    "size": 17074304,
+    "sha1": "575e8bf6fc5a01b1c48616fef1a621ee399315ff",
+    "br": 0,
+    "set": "astc"
+  },
+  {
+    "url": "Vesper/Content/Paks/ASTC/Vesper-Wasm_ASTC.utoc",
+    "size": 93535,
+    "sha1": "2026489dae06b6cec937c40535f6e9ad96039f08",
+    "br": 0,
+    "set": "astc"
   },
   {
     "url": "Vesper/Content/Paks/Vesper-Wasm.pak",
-    "size": 9286930,
-    "sha1": "fc9495d8a88fd31b64740c109f0745f8934f93c2",
-    "br": 0
+    "size": 9286745,
+    "sha1": "67b2ffd86f1123c195b79afe0c450f4dcd01fa5f",
+    "br": 0,
+    "set": "bc"
   },
   {
     "url": "Vesper/Content/Paks/Vesper-Wasm.ucas",
-    "size": 18250720,
-    "sha1": "719fef1b4ff774cafc8966e807d14ddd8b22c775",
-    "br": 0
+    "size": 18226992,
+    "sha1": "8d3b516a070dbd1f370f97b07fccf0e59b7e9947",
+    "br": 0,
+    "set": "bc"
   },
   {
     "url": "Vesper/Content/Paks/Vesper-Wasm.utoc",
-    "size": 93831,
-    "sha1": "3630613d56df62b37fa854afaf746e09523a980f",
-    "br": 0
+    "size": 93403,
+    "sha1": "bd52173775794f942e02734e832d62d0defd3f7c",
+    "br": 0,
+    "set": "bc"
   },
   {
     "url": "Vesper/Content/Paks/global.ucas",
