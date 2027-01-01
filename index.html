@@ -17,7 +17,7 @@
      first-visit GPU check picks a starting resolution), ue-native-build (an http or https link, a native build or a store
      page, offered on every card that says the game cannot run in this browser, on this GPU or on this device),
      ue-start-gate (auto|tap|focus|off: wasm-gate.js). -->
-<html><head><meta name="vesper-build" content="20270101045350900-f1369534"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>VESPER</title><meta name="ue-project" content="Vesper"><meta name="ue-game" content="Vesper"><link rel="icon" href="data:,">
+<html><head><meta name="vesper-build" content="20270101060003972-7f8ea7e9"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>VESPER</title><meta name="ue-project" content="Vesper"><meta name="ue-game" content="Vesper"><link rel="icon" href="data:,">
 <!-- The name under a home-screen icon on iOS. Installing the game (a progressive web app: Add to Home Screen, Install in
      Chrome and Edge, then it opens without the browser's bars) is opt-in: with bInstallable UAT stages manifest.webmanifest
      (name, display mode, orientation, colours, icons, filled from the Install settings) and the icons, and adds the manifest
@@ -572,7 +572,7 @@ window.vesperTouch = (key, select, axis) => {
     const [scene,boss,weapon,cycle,vow,english,muted,steady,xp,tickets,top,study,focus,save,reward,newEcho,
       time,resultReady,phase,hp,maxHp,energy,bossHp,poise,stage,moveId,progress,danger,locked,pursuit,exposed,
       action,heavy,combo,counter,exhausted,miss,riposte,queued,nextHeavy,rollStrike,parried,hurt,law,close,
-      finisher,deaths] = data;
+      finisher,deaths,interrupted,resolved,canLight] = data;
     const view=study?'study':['altar','duel','paused','lost','won'][scene];
     if(view!==page || en!==!!english) {
       cancel(); screen=scene; en=!!english; page=view;
@@ -596,7 +596,7 @@ window.vesperTouch = (key, select, axis) => {
       const move=pursuit?L('追钟','Rush'):(en?['Sweep','Hew','Pin','Thread','Reap','Ripple','Core','Rim']:['横扫','迟斩','钉线','割线','回镰','涟漪','内爆','外爆'])[moveId];
       const advice=moveId>=6?(exposed?(moveId===6?L('撤到外圈','Move out'):L('进入内圈','Move in')):L('安全 · 保持','Safe · Hold')):
         (moveId===2||moveId===3)&&locked?L('已锁定 · 侧移','Locked · Move'):danger?L('不可格挡','Dodge'):L('可弹反','Parry');
-      const cue=stage===4?L('破势 · 重击','Broken · Heavy'):stage===1||stage===2?move+' · '+advice:'';
+      const cue=stage===4?L('破势 · 重击','Broken · Heavy'):stage===1||(stage===2&&!resolved)?move+' · '+advice:'';
       signal.hidden=!cue;
       setText(signal.firstChild,cue);
       bar(signal.lastChild,stage===4?1-progress/100:stage===2?1:progress/100);
@@ -604,7 +604,14 @@ window.vesperTouch = (key, select, axis) => {
       pad.classList.toggle('hurt',!!hurt&&!steady);
       pad.classList.toggle('counter',!!counter&&!!close&&!queued);
       pad.classList.toggle('broken',stage===4);
-      const note=exhausted?L('体力不足','Recover stamina'):
+      // Combat::Interrupted is cleared as soon as a new attack is buffered.
+      const recovered=interrupted && action===0;
+      const note=recovered?(canLight?L('已回稳 · 可再出招','Ready · Attack again'):L('体力不足','Recover stamina')):
+        interrupted===4?L('受击 · 预备重击取消','Hit · Heavy canceled'):
+        interrupted===3?L('受击 · 预备轻击取消','Hit · Light canceled'):
+        interrupted===2?L('受击 · 连招中断','Hit · Combo broken'):
+        interrupted===1?L('受击 · 出招中断','Hit · Attack canceled'):
+        exhausted?L('体力不足','Recover stamina'):
         counter&&queued?L('反击已预备','Riposte queued'):
         riposte?L('反击','Riposte'):counter?(close?(parried?L('弹反成功 · 轻击反击','Parry · Tap light'):L('轻击反击','Light to counter')):L('靠近后反击','Close in to counter')):
         queued?(nextHeavy?L('已预备 · 重击','Heavy queued'):L('已预备 · 轻击','Light queued')):
@@ -614,7 +621,10 @@ window.vesperTouch = (key, select, axis) => {
         action===2?L('闪避','Dodge'):action===4?L('受击','Stagger'):
         action===1?(heavy?L('重击','Heavy'):combo>1?L('连斩 × ','Chain × ')+combo:L('轻击','Light')):
         time<45?(law===1?L('只可弹反','Parry only'):L('点防御弹反 · 按住格挡','Tap parry · Hold guard')):'';
-      setText(get('note'),note);
+      const notice=get('note');
+      const tint=recovered && canLight?'#89ead2':interrupted?'#ffae84':'';
+      if(notice.dataset.tint!==tint) { notice.dataset.tint=tint; notice.style.color=tint; }
+      setText(notice,note);
       return;
     }
     const signature=[boss,weapon,cycle,vow,muted,steady,xp,tickets,top,focus,save,reward,newEcho,resultReady].join('.');
