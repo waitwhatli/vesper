@@ -20,54 +20,54 @@
   },
   {
     "url": "Vesper/Binaries/Wasm/Vesper-Wasm-Shipping.js",
-    "size": 282383,
-    "sha1": "13db1419d47a83f70cd176c18b99e559e7317421",
+    "size": 282474,
+    "sha1": "b040318c569645cd98b543c2461cb6119581548a",
     "br": 0
   },
   {
     "url": "Vesper/Binaries/Wasm/Vesper-Wasm-Shipping.wasm",
-    "size": 146640611,
-    "sha1": "14e1273c6e9c628be795f326e0ed6787dc2b3d0c",
+    "size": 146649562,
+    "sha1": "ec70866296fa29f4ea411c14e8003d8f8507c95a",
     "br": 0,
-    "code": "f86e7c608c42c518899a1a0cc43f46381bac9ff0",
+    "code": "99519938203e09f427a1cae25436390a2160f233",
     "parts": [
       {
-        "url": "payload/f1ddb7b4352b5ae07c13b0f98ba0c8050cfe8abf.bin",
-        "sha1": "f1ddb7b4352b5ae07c13b0f98ba0c8050cfe8abf",
+        "url": "payload/5250f1940874165a481151402aca058ae716f62d.bin",
+        "sha1": "5250f1940874165a481151402aca058ae716f62d",
         "size": 33554432,
         "encoding": "gzip",
-        "bytes": 11479514
+        "bytes": 11479286
       },
       {
-        "url": "payload/44e4409d59be49f15f21f7078f2c7602b05cce47.bin",
-        "sha1": "44e4409d59be49f15f21f7078f2c7602b05cce47",
+        "url": "payload/474ad0aafc4059c92f391091fe59d4d3a069054b.bin",
+        "sha1": "474ad0aafc4059c92f391091fe59d4d3a069054b",
         "size": 33554432,
         "encoding": "gzip",
-        "bytes": 10023973
+        "bytes": 10024907
       },
       {
-        "url": "payload/16ad66fa58844647a10db7483df6eb786b57e9ab.bin",
-        "sha1": "16ad66fa58844647a10db7483df6eb786b57e9ab",
+        "url": "payload/b40badbf839bd01200c3a2dd4f1d975e82ecc8d1.bin",
+        "sha1": "b40badbf839bd01200c3a2dd4f1d975e82ecc8d1",
         "size": 33554432,
         "encoding": "gzip",
-        "bytes": 8604595
+        "bytes": 8603388
       },
       {
-        "url": "payload/efcb1e3ff5cc8439a3b750821a7cd8b7648360a2.bin",
-        "sha1": "efcb1e3ff5cc8439a3b750821a7cd8b7648360a2",
+        "url": "payload/7cdcfad3826784d7979be3f210f9ded9b747eab1.bin",
+        "sha1": "7cdcfad3826784d7979be3f210f9ded9b747eab1",
         "size": 33554432,
         "encoding": "gzip",
-        "bytes": 8974516
+        "bytes": 8977018
       },
       {
-        "url": "payload/a553b5bd4a31c7b7bbe14181a226bf3251a28fb1.bin",
-        "sha1": "a553b5bd4a31c7b7bbe14181a226bf3251a28fb1",
-        "size": 12422883,
+        "url": "payload/646be22ff3be0a759ad3f9bcde4541ca932de105.bin",
+        "sha1": "646be22ff3be0a759ad3f9bcde4541ca932de105",
+        "size": 12431834,
         "encoding": "gzip",
-        "bytes": 1996562
+        "bytes": 1998685
       }
     ],
-    "wireBytes": 41079160
+    "wireBytes": 41083284
   },
   {
     "url": "Vesper/Content/Paks/ASTC/Vesper-Wasm_ASTC.pak",

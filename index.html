@@ -17,7 +17,7 @@
      first-visit GPU check picks a starting resolution), ue-native-build (an http or https link, a native build or a store
      page, offered on every card that says the game cannot run in this browser, on this GPU or on this device),
      ue-start-gate (auto|tap|focus|off: wasm-gate.js). -->
-<html><head><meta name="vesper-build" content="20270101060003972-7f8ea7e9"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>VESPER</title><meta name="ue-project" content="Vesper"><meta name="ue-game" content="Vesper"><link rel="icon" href="data:,">
+<html><head><meta name="vesper-build" content="20270101082226028-57d35230"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>VESPER</title><meta name="ue-project" content="Vesper"><meta name="ue-game" content="Vesper"><link rel="icon" href="data:,">
 <!-- The name under a home-screen icon on iOS. Installing the game (a progressive web app: Add to Home Screen, Install in
      Chrome and Edge, then it opens without the browser's bars) is opt-in: with bInstallable UAT stages manifest.webmanifest
      (name, display mode, orientation, colours, icons, filled from the Install settings) and the icons, and adds the manifest
@@ -310,7 +310,7 @@ html.vesper-touch #hint{display:none}
  --hit:clamp(44px,12.5vmin,62px);
  position:fixed;inset:0;z-index:3;color:var(--paper);font:500 clamp(13px,3.55vmin,18px)/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none;
- overflow:hidden;text-shadow:0 1px 3px #000;
+ overflow:hidden;contain:layout paint;text-shadow:0 1px 3px #000;
 }
 #vpad *{box-sizing:border-box;touch-action:none}
 #vpad button{
@@ -360,7 +360,7 @@ html.vesper-touch #hint{display:none}
 #vpad .hud>div+div{grid-column:3}
 #vpad .stat{display:flex;justify-content:space-between;align-items:center;gap:4px;white-space:nowrap;line-height:1.15;margin-bottom:4px}
 #vpad .stat b{font-weight:600}
-#vpad .stat span{font:normal .94em Georgia,serif;color:#e6d8bf}
+#vpad .stat span{font:normal .94em Georgia,serif;font-variant-numeric:tabular-nums;color:#e6d8bf}
 #vpad .track{height:6px;background:#533330;box-shadow:0 0 0 1px #0c0909}
 #vpad .track i,#vpad #v-signal i{display:block;height:100%;background:#e36851;transform-origin:left}
 #vpad .thin{height:3px;margin-top:4px}
@@ -371,6 +371,7 @@ html.vesper-touch #hint{display:none}
 #vpad #v-signal,#vpad #v-note{position:absolute;transform:translateX(-50%);left:50%;font-size:.93em;white-space:nowrap;background:#100e13c9;color:var(--gold);text-align:center;letter-spacing:.04em;pointer-events:none}
 #vpad #v-signal{top:calc(var(--y) + 4px);padding:.54em .8em;min-width:9em}
 #vpad #v-signal i{background:currentColor;position:absolute;left:0;right:0;bottom:0;height:2px}
+#vpad [data-v=stick] i,#vpad #v-signal i,#vpad #v-energy{will-change:transform}
 #vpad #v-signal.danger{color:#ff9b7d}
 #vpad #v-note{bottom:var(--b);padding:.45em .8em;max-width:43vw;color:var(--paper);white-space:normal}
 #vpad #v-note:empty{display:none}
@@ -391,9 +392,10 @@ html.vesper-touch #hint{display:none}
 #vpad [data-v=guard]{left:0;top:calc(.55 * var(--unit))}
 #vpad [data-v=roll]{left:calc(.38 * var(--unit));bottom:0}
 #vpad [data-v=light]{right:0;bottom:calc(.38 * var(--unit));height:calc(1.25 * var(--unit));width:calc(1.25 * var(--unit));border-color:#ffdd94;background:radial-gradient(#835137ca,#34221bdf);font-size:clamp(12px,3.3vmin,17px)}
-#vpad.counter [data-v=light],#vpad.broken [data-v=heavy]{box-shadow:0 0 15px #ffd778cf,inset 0 0 9px #ffce74;border:2px solid #fff4c0}
+/* Preserve the hit area and icon position while a finger is down. */
+#vpad.counter [data-v=light],#vpad.broken [data-v=heavy]{box-shadow:0 0 15px #ffd778cf,inset 0 0 0 1px #fff4c0,inset 0 0 9px #ffce74;border-color:#fff4c0}
 #vpad button.down,#vpad button.down svg{background-color:#e5bd7c;color:#261a11;border-color:#fff1c4;text-shadow:none}
-#vpad button.down{background:#e5bd7c;transform:scale(.94);box-shadow:0 0 14px #edb45580}
+#vpad button.down{background:#e5bd7c;box-shadow:0 0 14px #edb45580,inset 0 0 0 2px #fff1c4}
 #vpad .shade{position:absolute;inset:0;display:grid;place-items:center;background:#0b080d78;padding:var(--y) var(--r) var(--b) var(--x)}
 #vpad .dialog{background:linear-gradient(120deg,#251c1af7,#100e14f7);width:min(90vw,460px);text-align:center;padding:clamp(12px,4vmin,28px);border-block:1px solid var(--gold)}
 #vpad .dialog h2{color:var(--gold);letter-spacing:.12em;font:normal clamp(22px,6vmin,33px) Georgia,serif;margin:0}
@@ -417,7 +419,7 @@ html.vesper-touch #hint{display:none}
  #vpad .pick strong{padding:7px 0 3px}
  #vpad .foot{right:var(--r);left:var(--x);transform:none}
  #vpad .foot button{width:100%}
- #vpad:has(.challenge) .picks{bottom:calc(var(--b) + var(--hit) + 61px)}
+ #vpad.altar:has(.challenge) .picks{bottom:calc(var(--b) + var(--hit) + 61px)}
  #vpad.duel{--unit:clamp(48px,14.4vw,73px);--joy:clamp(104px,30vw,161px)}
  #vpad .hud{grid-template-columns:1fr 1fr 44px;gap:5px;font-size:clamp(10px,2.92vw,15px)}
  #vpad .hud>div{padding:6px}
@@ -442,16 +444,37 @@ html.vesper-touch #hint{display:none}
  #vpad .choice{font-size:12px}
 }
 
+/* Reserve a shallow deck for the thumbs on tall screens. The canvas keeps
+   its actual CSS aspect, so UE sees a wider arena without stretching it. */
+@media(max-aspect-ratio: 2/3){
+ html.vesper-touch #canvas{height:77%}
+ #vpad.duel:before,#vpad.altar:before{content:"";position:absolute;inset:66% 0 0;pointer-events:none;
+  background:linear-gradient(transparent,#151114 32%,#0f0d11 60%,#161213)}
+ #vpad #v-note{bottom:max(calc(var(--b) + 3.1 * var(--unit)),24vh)}
+}
+
 </style>
 <script>
 // Only input edges, menu taps and the analog stick travel back to the game.
 // UE owns combat, time, saves and screen transitions. No synthetic keyboard events.
-window.vesperTouch = (key, select, axis) => {
+// The game's controls are native CSS overlays. Doubling the WebGPU canvas
+// for UE's built-in virtual joysticks would only add a full-size upscale.
+const vesperUsePad = (() => {
   const mode = new URLSearchParams(location.search).get('touch');
   const touch = navigator.maxTouchPoints > 0 &&
     (matchMedia('(pointer:coarse)').matches || matchMedia('(hover:none)').matches ||
       /iPhone|iPad|Android|Mobile/i.test(navigator.userAgent) || navigator.platform === 'MacIntel');
-  if (mode === '0' || (!touch && mode !== '1')) return null;
+  if (mode === '0' || (!touch && mode !== '1')) return false;
+  const meta = name => document.querySelector('meta[name="'+name+'"]');
+  const touchDpr=meta('ue-touch-dpr'), maxDpr=meta('ue-max-dpr');
+  if (touchDpr) touchDpr.content='1';
+  const pixels=innerWidth*innerHeight;
+  if (maxDpr && pixels>620000)
+    maxDpr.content=String(Math.min(Number(maxDpr.content)||1,Math.max(.65,Math.sqrt(620000/pixels))));
+  return true;
+})();
+window.vesperTouch = (key, select, axis) => {
+  if (!vesperUsePad) return null;
   const pad = document.createElement('div');
   pad.id = 'vpad';
   document.body.append(pad);
@@ -460,9 +483,14 @@ window.vesperTouch = (key, select, axis) => {
   const ids = {weapon0:0,weapon1:1,weapon2:2,boss0:3,boss1:4,boss2:5,prev:6,next:7,vow:8,
     start:10,resume:10,retry:10,home:11,newvow:13,echo:14,study:15,
     group:16,hero:17,knight:18,weaver:19,saint:20,lang:21,pause:22,sound:23,motion:24,again:25};
-  let screen = -1, en = false, page = '', lastMenu = '', stick = null;
+  let screen=-1, en=false, page='', lastMenu=null, stick=null, hud=null;
   const active = new Map(), taps = [];
   const local = (zh,english) => en ? english : zh;
+  const views=['altar','duel','paused','lost','won'];
+  const arms=[['守夜剑','血燕双刃','丧钟槌'],['Vigil','Swallows','Death Knell']];
+  const keepers=[['钟楼骑士','引线人','蚀日圣徒'],['Bell Knight','The Weaver','Eclipse Saint']];
+  const moves=[['横扫','迟斩','钉线','割线','回镰','涟漪','内爆','外爆'],
+    ['Sweep','Hew','Pin','Thread','Reap','Ripple','Core','Rim']];
   const path = {
     pause:'M8 5v14M16 5v14',
     light:'M4 20l6-6m-5-2 7 7M9 12 18 3l3-1-1 4-9 9',
@@ -480,16 +508,39 @@ window.vesperTouch = (key, select, axis) => {
     return `<button type="button" tabindex="-1" data-v="${id}" class="${cls}"${state}>${label}</button>`;
   }
   const control = (id,label) => button(id,icon(id)+`<span>${label}</span>`,'combat');
+  // Publish movement immediately so a roll on the next finger sees the new
+  // direction. Coalesce only the visual thumb, independently of UE frame rate.
+  let knobFrame=null, knobX=0, knobY=0, stickBox=null;
+  const invalidateStick=()=>{stickBox=null;};
+  window.addEventListener('resize',invalidateStick);
+  window.visualViewport?.addEventListener('resize',invalidateStick);
+  const layout=typeof ResizeObserver==='function'?new ResizeObserver(invalidateStick):null;
+  const paintKnob=()=>{
+    knobFrame=null;
+    if (stick) stick.style.transform=`translate3d(${knobX}px,${knobY}px,0)`;
+  };
   const stickHome = () => {
     axis(0,0);
+    if (knobFrame!==null) cancelAnimationFrame(knobFrame);
+    knobFrame=null;
+    knobX=knobY=0;
     if (stick) stick.style.transform = '';
   };
   function move(p,e) {
     const dx = e.clientX-p.x, dy = e.clientY-p.y;
-    const len = Math.hypot(dx,dy), scale = Math.min(1,p.radius/Math.max(1,len));
-    stick.style.transform = `translate3d(${dx*scale}px,${dy*scale}px,0)`;
-    const amount = Math.min(1, Math.max(0,(len/p.radius-.13)/.87))/Math.max(len,1);
-    axis(-dy*amount,dx*amount);
+    const len=Math.hypot(dx,dy);
+    const amount=len>p.radius*.13 ? Math.min(1,(len/p.radius-.13)/.87)/len : 0;
+    // Use the same precision as the two 16-bit channels in BrowserKeys.
+    const f=Math.round(-dy*amount*1000), r=Math.round(dx*amount*1000);
+    if (p.f!==f || p.r!==r) {
+      p.f=f; p.r=r;
+      axis(f*.001,r*.001);
+    }
+    const scale=len>p.radius?p.radius/len:1;
+    const x=Math.round(dx*scale*2)*.5, y=Math.round(dy*scale*2)*.5;
+    if (knobX===x && knobY===y) return;
+    knobX=x; knobY=y;
+    if (knobFrame===null) knobFrame=requestAnimationFrame(paintKnob);
   }
   function flush() {
     while (taps.length && select(screen,taps[0])) taps.shift();
@@ -498,11 +549,13 @@ window.vesperTouch = (key, select, axis) => {
     const p = active.get(id);
     if (!p) return;
     active.delete(id);
-    if ([...active.values()].some(a=>a.name===p.name)) return;
+    for (const a of active.values()) if (a.name===p.name) return;
+    const tapped=up && !codes[p.name] && p.name!=='stick' &&
+      p.el.contains(document.elementFromPoint(up.clientX,up.clientY));
     p.el.classList.remove('down');
     if (p.name === 'stick') stickHome();
     else if (codes[p.name]) key(codes[p.name],false);
-    else if (up && p.el.contains(document.elementFromPoint(up.clientX,up.clientY))) {
+    else if (tapped) {
       if (taps.length<4) taps.push(ids[p.name]);
       flush();
     }
@@ -510,7 +563,6 @@ window.vesperTouch = (key, select, axis) => {
   function cancel() {
     for (const id of active.keys()) release(id);
     taps.length = 0;
-    stickHome();
   }
   pad.addEventListener('pointerdown',e=>{
     if (e.button!==0) return;
@@ -518,21 +570,25 @@ window.vesperTouch = (key, select, axis) => {
     const el = e.target.closest('[data-v]');
     if (!el || el.disabled) return;
     const name = el.dataset.v;
-    if (name==='stick' && [...active.values()].some(a=>a.name===name)) return;
+    if (name==='stick') for (const a of active.values()) if (a.name===name) return;
     const p={name,el};
+    if (name==='stick') {
+      // Avoid forcing layout on repeated multi-touch presses during combat.
+      const r=stickBox || el.getBoundingClientRect();
+      if (!r.width) return;
+      stickBox=r;
+      p.x=r.left+r.width/2; p.y=r.top+r.height/2; p.radius=r.width*.33;
+    }
     el.setPointerCapture(e.pointerId);
     active.set(e.pointerId,p);
+    if (name==='stick') move(p,e);
+    else if(codes[name]) key(codes[name],true);
     el.classList.add('down');
-    if (name==='stick') {
-      const r=el.getBoundingClientRect();
-      p.x=r.left+r.width/2; p.y=r.top+r.height/2; p.radius=r.width*.33;
-      move(p,e);
-    } else if(codes[name]) key(codes[name],true);
   });
   pad.addEventListener('pointermove',e=>{
     const p=active.get(e.pointerId);
     if (p?.name==='stick') move(p,e);
-  });
+  },{passive:true});
   pad.addEventListener('pointerup',e=>release(e.pointerId,e));
   // Keep the browser from waiting for a potential native gesture on contact.
   // Pointer events still carry the independent fingers, including cancellation.
@@ -549,61 +605,85 @@ window.vesperTouch = (key, select, axis) => {
     <div><div class="stat"><b id="v-foe"></b><span id="v-clock"></span></div>
       <div class="track"><i id="v-boss"></i></div><div class="track thin"><i id="v-poise"></i></div></div>
     ${button('pause',icon('pause'))}</div>
-    <div id="v-signal"><span></span><i></i></div><div id="v-note"></div>`;
+    <div id="v-signal" hidden><span></span><i></i></div><div id="v-note"></div>`;
   function fight() {
     pad.innerHTML = gauges + `<div data-v="stick" role="group" aria-label="${local('移动','Move')}"><i></i></div>
       <div class="pad-actions">${control('light',local('轻击','Light'))}${control('heavy',local('重击','Heavy'))}
       ${control('guard',local('防御','Guard'))}${control('roll',local('闪避','Dodge'))}</div>`;
     pad.querySelector('[data-v=pause]').setAttribute('aria-label',local('暂停','Pause'));
     stick = pad.querySelector('[data-v=stick] i');
+    layout?.observe(stick.parentElement);
+    // This DOM lives for exactly one duel view. The incoming Int32Array aliases
+    // UE memory, so retain scalar values only, never the view itself.
+    const nodes={};
+    for (const id of ['hero','hp','foe','clock','life','energy','boss','poise','signal','note'])
+      nodes[id]=document.getElementById('v-'+id);
+    hud={nodes,cue:'',tint:'',note:'',flags:0};
   }
   function title() {return '<div class="crest">VESPER</div>';}
   function options(muted,steady) {
     return button('sound',icon(muted?'mute':'sound')+local(muted?'静音':'音效',muted?'Muted':'Audio'),'option',!muted)
       + button('motion',local('减震','Steady'),'option',steady);
   }
-  const setText=(el,text)=>{if(el.textContent!==text) el.textContent=text;};
-  const get=id=>document.getElementById('v-'+id);
-  const bar=(el,value)=>{
-    const scale='scaleX('+Math.max(0,Math.min(1,value))+')';
-    if(el.style.transform!==scale) el.style.transform=scale;
-  };
+  const bar=(el,value)=>{el.style.transform='scaleX('+Math.max(0,Math.min(1,value))+')';};
   return data=>{
     const [scene,boss,weapon,cycle,vow,english,muted,steady,xp,tickets,top,study,focus,save,reward,newEcho,
       time,resultReady,phase,hp,maxHp,energy,bossHp,poise,stage,moveId,progress,danger,locked,pursuit,exposed,
       action,heavy,combo,counter,exhausted,miss,riposte,queued,nextHeavy,rollStrike,parried,hurt,law,close,
       finisher,deaths,interrupted,resolved,canLight] = data;
-    const view=study?'study':['altar','duel','paused','lost','won'][scene];
+    const view=study?'study':views[scene];
     if(view!==page || en!==!!english) {
       cancel(); screen=scene; en=!!english; page=view;
-      lastMenu=''; stick=null;
+      layout?.disconnect(); invalidateStick();
+      lastMenu=null; stick=null; hud=null;
       pad.className=view;
       pad.lang=en?'en':'zh-CN';
       if(scene===1) fight();
     }
     if(taps.length) flush();
-    const weapons=en?['Vigil','Swallows','Death Knell']:['守夜剑','血燕双刃','丧钟槌'];
-    const foes=en?['Bell Knight','The Weaver','Eclipse Saint']:['钟楼骑士','引线人','蚀日圣徒'];
+    const weapons=arms[+en], foes=keepers[+en];
     const L=local;
     if(scene===1) {
-      setText(get('hero'),weapons[weapon]);
-      setText(get('hp'),hp+' / '+maxHp);
-      setText(get('foe'),foes[boss]+(phase===2?'  II':'  I'));
-      setText(get('clock'),Math.floor(time/10)+'s');
-      bar(get('life'),hp/maxHp); bar(get('energy'),energy/100);
-      bar(get('boss'),bossHp/1000); bar(get('poise'),poise/1000);
-      const signal=get('signal');
-      const move=pursuit?L('追钟','Rush'):(en?['Sweep','Hew','Pin','Thread','Reap','Ripple','Core','Rim']:['横扫','迟斩','钉线','割线','回镰','涟漪','内爆','外爆'])[moveId];
-      const advice=moveId>=6?(exposed?(moveId===6?L('撤到外圈','Move out'):L('进入内圈','Move in')):L('安全 · 保持','Safe · Hold')):
-        (moveId===2||moveId===3)&&locked?L('已锁定 · 侧移','Locked · Move'):danger?L('不可格挡','Dodge'):L('可弹反','Parry');
-      const cue=stage===4?L('破势 · 重击','Broken · Heavy'):stage===1||(stage===2&&!resolved)?move+' · '+advice:'';
-      signal.hidden=!cue;
-      setText(signal.firstChild,cue);
-      bar(signal.lastChild,stage===4?1-progress/100:stage===2?1:progress/100);
-      signal.classList.toggle('danger',!!danger&&stage!==4);
-      pad.classList.toggle('hurt',!!hurt&&!steady);
-      pad.classList.toggle('counter',!!counter&&!!close&&!queued);
-      pad.classList.toggle('broken',stage===4);
+      const ui=hud.nodes, signal=ui.signal, seconds=Math.floor(time/10);
+      if(hud.weapon!==weapon){
+        ui.hero.textContent=weapons[weapon]; hud.weapon=weapon;
+      }
+      if(hud.hp!==hp || hud.maxHp!==maxHp){
+        ui.hp.textContent=hp+' / '+maxHp; bar(ui.life,hp/maxHp);
+        hud.hp=hp; hud.maxHp=maxHp;
+      }
+      if(hud.boss!==boss || hud.phase!==phase){
+        ui.foe.textContent=foes[boss]+(phase===2?'  II':'  I');
+        hud.boss=boss; hud.phase=phase;
+      }
+      if(hud.seconds!==seconds){ui.clock.textContent=seconds+'s'; hud.seconds=seconds;}
+      if(hud.energy!==energy){bar(ui.energy,energy/100); hud.energy=energy;}
+      if(hud.bossHp!==bossHp){bar(ui.boss,bossHp/1000); hud.bossHp=bossHp;}
+      if(hud.poise!==poise){bar(ui.poise,poise/1000); hud.poise=poise;}
+      const live=stage===1 || (stage===2&&!resolved);
+      if(hud.stage!==stage || hud.move!==moveId || hud.live!==live || hud.danger!==danger ||
+         hud.pursuit!==pursuit || hud.locked!==locked || hud.exposed!==exposed){
+        const move=pursuit?L('追钟','Rush'):moves[+en][moveId];
+        const advice=moveId>=6?(exposed?(moveId===6?L('撤到外圈','Move out'):L('进入内圈','Move in')):L('安全 · 保持','Safe · Hold')):
+          (moveId===2||moveId===3)&&locked?L('已锁定 · 侧移','Locked · Move'):danger?L('不可格挡','Dodge'):L('可弹反','Parry');
+        const cue=stage===4?L('破势 · 重击','Broken · Heavy'):live?move+' · '+advice:'';
+        if(!!hud.cue!==!!cue) signal.hidden=!cue;
+        if(hud.cue!==cue) signal.firstChild.textContent=cue;
+        signal.classList.toggle('danger',!!danger&&stage!==4);
+        hud.cue=cue; hud.stage=stage; hud.move=moveId; hud.live=live; hud.danger=danger;
+        hud.pursuit=pursuit; hud.locked=locked; hud.exposed=exposed;
+      }
+      if(hud.cue){
+        const fill=stage===4?100-progress:stage===2?100:progress;
+        if(hud.fill!==fill){bar(signal.lastChild,fill/100); hud.fill=fill;}
+      }
+      const flags=(hurt&&!steady?1:0)|(counter&&close&&!queued?2:0)|(stage===4?4:0);
+      if(hud.flags!==flags){
+        pad.classList.toggle('hurt',!!(flags&1));
+        pad.classList.toggle('counter',!!(flags&2));
+        pad.classList.toggle('broken',!!(flags&4));
+        hud.flags=flags;
+      }
       // Combat::Interrupted is cleared as soon as a new attack is buffered.
       const recovered=interrupted && action===0;
       const note=recovered?(canLight?L('已回稳 · 可再出招','Ready · Attack again'):L('体力不足','Recover stamina')):
@@ -621,17 +701,20 @@ window.vesperTouch = (key, select, axis) => {
         action===2?L('闪避','Dodge'):action===4?L('受击','Stagger'):
         action===1?(heavy?L('重击','Heavy'):combo>1?L('连斩 × ','Chain × ')+combo:L('轻击','Light')):
         time<45?(law===1?L('只可弹反','Parry only'):L('点防御弹反 · 按住格挡','Tap parry · Hold guard')):'';
-      const notice=get('note');
       const tint=recovered && canLight?'#89ead2':interrupted?'#ffae84':'';
-      if(notice.dataset.tint!==tint) { notice.dataset.tint=tint; notice.style.color=tint; }
-      setText(notice,note);
+      if(hud.tint!==tint){ui.note.style.color=tint; hud.tint=tint;}
+      if(hud.note!==note){ui.note.textContent=note; hud.note=note;}
       return;
     }
-    const signature=[boss,weapon,cycle,vow,muted,steady,xp,tickets,top,focus,save,reward,newEcho,resultReady].join('.');
     // Defer a selection repaint until all fingers have left the menu.
     // Replacing a captured button while another tap is pending loses its up.
-    if(lastMenu===signature || (lastMenu && active.size)) return;
-    lastMenu=signature;
+    const prev=lastMenu;
+    if(prev && (active.size || (prev.boss===boss && prev.weapon===weapon && prev.cycle===cycle &&
+      prev.vow===vow && prev.muted===muted && prev.steady===steady && prev.xp===xp &&
+      prev.tickets===tickets && prev.top===top && prev.focus===focus && prev.save===save &&
+      prev.reward===reward && prev.newEcho===newEcho && prev.resultReady===resultReady &&
+      prev.deaths===deaths && prev.law===law))) return;
+    lastMenu={boss,weapon,cycle,vow,muted,steady,xp,tickets,top,focus,save,reward,newEcho,resultReady,deaths,law};
     const warning=save===1?'':`<div class="save-warn">${save===3?L('其他页面已保存，请刷新','Save changed · Reload'):L('存档不可用 · 仅本次有效','Save unavailable · Session only')}</div>`;
     if(study) {
       const names=[L('全员','All'),L('守夜人','Warden'),...foes];
