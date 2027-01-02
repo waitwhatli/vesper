@@ -17,7 +17,7 @@
      first-visit GPU check picks a starting resolution), ue-native-build (an http or https link, a native build or a store
      page, offered on every card that says the game cannot run in this browser, on this GPU or on this device),
      ue-start-gate (auto|tap|focus|off: wasm-gate.js). -->
-<html><head><meta name="vesper-build" content="20270102053921761-64731fc4"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>VESPER</title><meta name="ue-project" content="Vesper"><meta name="ue-game" content="Vesper"><link rel="icon" href="data:,">
+<html><head><meta name="vesper-build" content="20270102080537558-33b925a1"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>VESPER</title><meta name="ue-project" content="Vesper"><meta name="ue-game" content="Vesper"><link rel="icon" href="data:,">
 <!-- The name under a home-screen icon on iOS. Installing the game (a progressive web app: Add to Home Screen, Install in
      Chrome and Edge, then it opens without the browser's bars) is opt-in: with bInstallable UAT stages manifest.webmanifest
      (name, display mode, orientation, colours, icons, filled from the Install settings) and the icons, and adds the manifest
@@ -299,6 +299,8 @@ td:first-child{white-space:nowrap;color:var(--accent);width:1%}
 <meta name="ue-memory64" content="lowered">
 <!--vesper-input-begin-->
 <meta name="ue-orientation" content="any">
+<link id="oath-hd" rel="alternate" type="video/mp4" href="blood-oath-39d574b22b6bce77.mp4" title="The Blood Oath 720p">
+<link id="oath-full" rel="alternate" type="video/mp4" href="blood-oath-9210777581aab79e.mp4" title="The Blood Oath 1080p">
 <link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="low" href="vesper-menu-438199c32ed41394.mp3">
 <link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="low" href="vesper-battle-41649c22912b9374.mp3">
 <style>
@@ -461,6 +463,27 @@ html.vesper-touch #hint{display:none}
  #vpad #v-note{bottom:max(calc(var(--b) + 3.1 * var(--unit)),24vh)}
 }
 
+#oath-curtain{
+ position:fixed;inset:0;z-index:2147483646;background:#000;
+ display:grid;place-items:center;overflow:hidden;touch-action:none;
+ font-family:Georgia,"Songti SC",serif;user-select:none;-webkit-user-select:none;cursor:default;
+}
+#oath-curtain [hidden],#oath-curtain[hidden]{display:none!important}
+#oath-curtain.reveal{opacity:0;pointer-events:none;transition:opacity .23s ease-out}
+#vesper-oath{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;pointer-events:none}
+#oath-curtain button,#oath-status{position:absolute;color:#e7d5b8;letter-spacing:.09em;font:normal clamp(14px,1.65vmin,19px) Georgia,"Songti SC",serif;text-shadow:0 1px 3px #000}
+#oath-curtain button{appearance:none;min-height:44px;min-width:60px;padding:0 14px;border:0;background:transparent;cursor:pointer;touch-action:manipulation}
+#oath-skip,#oath-sound{bottom:max(env(safe-area-inset-bottom),1vmin);opacity:.66}
+#oath-curtain button:hover,#oath-curtain button:focus-visible{opacity:1;color:#fff4de}
+#oath-skip{right:max(env(safe-area-inset-right),2vw)}
+#oath-sound{left:max(env(safe-area-inset-left),2vw)}
+#oath-curtain #oath-resume{font-size:clamp(17px,2.3vmin,27px);padding:.65em 1.5em;border-block:1px solid #b99161aa;background:linear-gradient(90deg,transparent,#170e0af0 18%,#170e0af0 82%,transparent)}
+#vpad.bloodsworn #v-boss{background:linear-gradient(90deg,#a4171f,#e43837 96%,#ffd397);box-shadow:0 0 6px #bf352b73}
+#vpad.bloodsworn #v-foe{color:#ffdebf}
+#vpad.bloodsworn.refilling :is([data-v=stick],.pad-actions){opacity:0;pointer-events:none}
+#vpad.bloodsworn :is([data-v=stick],.pad-actions){transition:opacity .15s}
+@media(prefers-reduced-motion:reduce){#oath-curtain.reveal{transition:none}}
+
 </style>
 <script>
 // Only input edges, menu taps and the analog stick travel back to the game.
@@ -572,6 +595,7 @@ window.vesperTouch = (key, select, axis) => {
     for (const id of active.keys()) release(id);
     taps.length = 0;
   }
+  window.addEventListener('vesper-cinematic',cancel);
   pad.addEventListener('pointerdown',e=>{
     if (e.button!==0) return;
     e.preventDefault();
@@ -661,7 +685,9 @@ window.vesperTouch = (key, select, axis) => {
         hud.hp=hp; hud.maxHp=maxHp;
       }
       if(hud.boss!==boss || hud.phase!==phase){
-        ui.foe.textContent=foes[boss]+(phase===2?'  II':'  I');
+        const blood=boss===0 && phase===2;
+        ui.foe.textContent=(blood ? L('钟楼血士','Bloodsworn') : foes[boss])+(phase===2?'  II':'  I');
+        pad.classList.toggle('bloodsworn',blood);
         hud.boss=boss; hud.phase=phase;
       }
       if(hud.seconds!==seconds){ui.clock.textContent=seconds+'s'; hud.seconds=seconds;}
@@ -671,6 +697,7 @@ window.vesperTouch = (key, select, axis) => {
       const live=stage===1 || (stage===2&&!resolved);
       if(hud.stage!==stage || hud.move!==moveId || hud.live!==live || hud.danger!==danger ||
          hud.pursuit!==pursuit || hud.locked!==locked || hud.exposed!==exposed){
+        pad.classList.toggle('refilling',boss===0 && stage===5);
         const move=pursuit?L('追钟','Rush'):moves[+en][moveId];
         const advice=moveId>=6?(exposed?(moveId===6?L('撤到外圈','Move out'):L('进入内圈','Move in')):L('安全 · 保持','Safe · Hold')):
           (moveId===2||moveId===3)&&locked?L('已锁定 · 侧移','Locked · Move'):danger?L('不可格挡','Dodge'):L('可弹反','Parry');
@@ -923,7 +950,7 @@ window.vesperTouch = (key, select, axis) => {
     mix();
   }
   window.vesperScore=(next,quiet)=>{
-    if (next===1 && screen!==2 && !battle.node) battle.offset=0;
+    if (next===1 && screen!==1 && screen!==2 && !battle.node) battle.offset=0;
     screen=next;
     muted=quiet;
     attempt=0;
@@ -938,6 +965,195 @@ window.vesperTouch = (key, select, axis) => {
     window.__vesperScore=()=>({screen,muted,hidden:document.hidden,state:context?.state || 'idle',clock:context?.currentTime || 0,
       menu:read(menu),battle:read(battle)});
   }
+})();
+
+// UE keeps the duel, input and save state. The browser owns one inline decoder.
+// Nothing is fetched for the altar or for the other two opponents.
+(() => {
+  const files={hd:document.getElementById('oath-hd').href, full:document.getElementById('oath-full').href};
+  let curtain, video, resume, skip, audio, status, done, english=false;
+  let armed=false, primed=false, session=0, stalledSince=0, fallback=false, clock=0;
+  let removeTimer, watchdog, waitForTap=false, quiet=false;
+  const label=(zh,en)=>english?en:zh;
+  const active=()=>typeof done==='function';
+  function setup(){
+    if(curtain) return;
+    curtain=document.createElement('div');
+    curtain.id='oath-curtain';
+    curtain.hidden=true;
+    curtain.innerHTML='<video id="vesper-oath" playsinline webkit-playsinline disablepictureinpicture disableremoteplayback></video>'+
+      '<div id="oath-status" role="status"></div><button id="oath-resume" hidden></button>'+
+      '<button id="oath-sound"></button><button id="oath-skip"></button>';
+    document.body.append(curtain);
+    [video,status,resume,audio,skip]=curtain.children;
+    video.preload='auto';
+    video.playsInline=true;
+    video.controls=false;
+    video.addEventListener('ended',()=>finish());
+    video.addEventListener('error',()=>{if(active()) recover();});
+    video.addEventListener('playing',()=>{
+      if(!active()) return;
+      if(document.hidden) return pause();
+      waitForTap=false;
+      resume.hidden=true;
+      status.textContent='';
+      stalledSince=performance.now();
+    });
+    video.addEventListener('pause',()=>{
+      if(active() && video.paused && !video.ended && !video.error) pause();
+    });
+    resume.addEventListener('click',start);
+    skip.addEventListener('click',finish);
+    audio.addEventListener('click',sound);
+    // Overlay gestures cannot reach the player controller or leave a held key.
+    curtain.addEventListener('contextmenu',e=>e.preventDefault());
+    curtain.addEventListener('pointerdown',e=>e.stopPropagation());
+  }
+  function sound(){
+    quiet=!quiet;
+    updateSound();
+  }
+  function updateSound(){
+    video.muted=quiet;
+    audio.textContent=quiet?label('开启声音','Sound on'):label('静音','Mute');
+    audio.setAttribute('aria-pressed',String(quiet));
+  }
+  function prepare(knight,muted){
+    if(active()) return;
+    if(!knight){armed=false;return;}
+    setup();
+    quiet=muted;
+    video.muted=quiet;
+    if(armed) return;
+    armed=true;
+    if(video.getAttribute('src') && !video.error) return;
+    primed=false;
+    const compact=vesperUsePad || navigator.connection?.saveData ||
+      /(^|-)2g|3g/.test(navigator.connection?.effectiveType||'');
+    fallback=!!compact;
+    video.src=compact?files.hd:files.full;
+  }
+  // Use the next real in-duel gesture to unlock this same element on iOS.
+  // Pausing synchronously prevents a stray sample or frame during the fight.
+  function prime(){
+    if(active() || !armed || primed || video.error) return;
+    primed=true;
+    const request=video.play();
+    video.pause();
+    request?.catch(err=>{if(err.name==='NotAllowedError') primed=false;});
+  }
+  function start(){
+    if(!active()) return;
+    if(document.hidden) return pause();
+    waitForTap=false;
+    resume.hidden=true;
+    clock=video.currentTime;
+    stalledSince=performance.now();
+    status.textContent='';
+    const token=++session;
+    if(video.error && video.networkState===video.NETWORK_NO_SOURCE) return recover();
+    video.play().catch(err=>{
+      if(!active() || session!==token) return;
+      if(err.name==='NotSupportedError') recover();
+      else pause();
+    });
+  }
+  function pause(){
+    if(!active()) return;
+    ++session;
+    waitForTap=true;
+    video.pause();
+    status.textContent='';
+    resume.hidden=false;
+    resume.textContent=video.currentTime>.1?label('继续播放','Resume'):label('播放《血誓》','Play The Blood Oath');
+  }
+  function recover(){
+    if(!active()) return;
+    if(fallback){
+      // Do not retain a failed source across retries. A connection can
+      // recover before the next duel. Let this attempt proceed to the HUD.
+      finish();
+      armed=primed=false;
+      video.removeAttribute('src');
+      video.load();
+      return;
+    }
+    // Treat both sources as one wait. A stall on the large file must not
+    // grant an additional full timeout for the smaller file.
+    fallback=true;
+    const from=video.currentTime || 0, previous=stalledSince;
+    video.src=files.hd;
+    if(from>0) video.currentTime=from;
+    start();
+    stalledSince=previous;
+  }
+  function begin(en,muted,complete){
+    prepare(true,muted);
+    if(active()) return;
+    clearTimeout(removeTimer);
+    done=complete;
+    english=en;
+    quiet=muted;
+    window.dispatchEvent(new Event('vesper-cinematic'));
+    window.vesperScore?.(1,true);
+    curtain.lang=en?'en':'zh-CN';
+    curtain.hidden=false;
+    curtain.classList.remove('reveal');
+    audio.hidden=skip.hidden=false;
+    video.hidden=false;
+    updateSound();
+    skip.textContent=label('跳过','Skip')+(vesperUsePad?'  ›':'   ·   Esc');
+    if(video.currentTime || video.ended) video.currentTime=0;
+    watchdog=setInterval(()=>{
+      if(!active() || waitForTap || document.hidden) return;
+      const now=performance.now();
+      if(video.currentTime!==clock){ clock=video.currentTime; stalledSince=now; status.textContent=''; }
+      else if(now-stalledSince>(fallback?11000:4900)) recover();
+      else if(now-stalledSince>1100) status.textContent=label('血 誓  ·  载入中','The Blood Oath  ·  Loading');
+    },450);
+    start();
+  }
+  function finish(){
+    if(!active()) return;
+    const notify=done;
+    done=null;
+    ++session;
+    clearInterval(watchdog);
+    video.pause();
+    video.hidden=true;
+    audio.hidden=skip.hidden=true;
+    status.textContent='';
+    resume.hidden=true;
+    document.querySelector('canvas')?.focus({preventScroll:true});
+    notify(quiet);
+  }
+  function reveal(){
+    const token=session;
+    // Leave black over the first WebGPU present, then reveal the empty bar.
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(token!==session) return;
+      curtain.classList.add('reveal');
+      removeTimer=setTimeout(()=>{curtain.hidden=true;},260);
+    }));
+  }
+  window.addEventListener('pointerup',prime,true);
+  window.addEventListener('keydown',e=>{
+    if(!active()){if(!e.repeat) prime();return;}
+    if(e.metaKey || e.altKey || e.ctrlKey || e.code==='Tab') return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if(e.repeat) return;
+    if(e.code==='Escape') finish();
+    else if(e.code==='KeyM') sound();
+    else if(e.code==='Enter' || e.code==='Space' || e.code==='KeyP'){
+      if(e.code==='Enter' && curtain.contains(e.target) && e.target.tagName==='BUTTON') e.target.click();
+      else if(waitForTap) start();
+      else pause();
+    }
+  },true);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) pause();});
+  window.addEventListener('blur',pause);
+  window.addEventListener('pagehide',pause);
+  window.vesperOath={prepare,begin,reveal,get active(){return active();}};
 })();
 
 </script>
